@@ -1,6 +1,6 @@
 <?php
 
-add_action('wp_head', function() {
+add_action('wp_head', function () {
 
     $phone = get_field('телефон', 'option');
     $email = get_field('email', 'option');
@@ -30,7 +30,7 @@ add_action('wp_head', function() {
         'telephone' => $phone,
         'email' => $email,
         'priceRange' => '$$', // Укажите ценовой диапазон ($-$$$$)
-        
+
         // Контактная информация
         'contactPoint' => [
             '@type' => 'ContactPoint',
@@ -38,7 +38,7 @@ add_action('wp_head', function() {
             'contactType' => 'customer service',
             'availableLanguage' => ['Russian']
         ],
-        
+
         // Адрес
         'address' => [
             '@type' => 'PostalAddress',
@@ -48,7 +48,7 @@ add_action('wp_head', function() {
             'postalCode' => '354000',
             'addressCountry' => 'RU'
         ],
-        
+
         // График работы
         'openingHoursSpecification' => [
             [
@@ -58,10 +58,10 @@ add_action('wp_head', function() {
                 'closes' => '19:00'
             ]
         ],
-        
+
         // Медицинская информация (необязательно, но полезно)
         'medicalSpecialty' => 'Dentistry',
-        
+
         // Услуги (используем стандартное свойство для LocalBusiness)
         'makesOffer' => [
             ['@type' => 'Offer', 'name' => 'Лечение зубов', 'description' => 'Лечение зубов'],
@@ -90,13 +90,13 @@ add_action('wp_head', function() {
             ['@type' => 'Offer', 'name' => 'Гнатология', 'description' => 'Гнатология'],
             ['@type' => 'Offer', 'name' => 'Спортивные капы', 'description' => 'Спортивные капы']
         ],
-        
+
         // Социальные сети и мессенджеры
         'sameAs' => $messengers
     ];
 
-    if ( !is_singular('doctor') && !is_singular('services') && !is_singular('post') ) {
-    echo '<script type="application/ld+json">' . json_encode($schema_data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>';
+    if (!is_singular('doctor') && !is_singular('services') && !is_singular('post')) {
+        echo '<script type="application/ld+json">' . json_encode($schema_data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>';
     }
 });
 
@@ -134,7 +134,8 @@ add_filter('acf/load_fields', function ($fields, $parent) {
 }, 10, 2);
 
 // «2:35» / «1:02:35» / «155» → ISO 8601 (PT2M35S)
-function dentamed_duration_to_iso($value) {
+function dentamed_duration_to_iso($value)
+{
     $value = trim((string) $value);
     if ($value === '') {
         return '';
@@ -157,7 +158,8 @@ function dentamed_duration_to_iso($value) {
 }
 
 // VideoObject для записи типа video
-function dentamed_get_video_object($video_post) {
+function dentamed_get_video_object($video_post)
+{
     $video_post = get_post($video_post);
     if (!$video_post) {
         return null;
@@ -207,7 +209,8 @@ function dentamed_get_video_object($video_post) {
 
 // Разметка VideoObject: страница видео и категория «Видео»
 add_action('wp_head', 'add_video_schema_json_ld');
-function add_video_schema_json_ld() {
+function add_video_schema_json_ld()
+{
     $videos = [];
 
     if (is_singular('video')) {
@@ -244,7 +247,8 @@ function add_video_schema_json_ld() {
 
 // Schema.org для страницы врача (single-doctor) – финальная версия с VideoObject
 add_action('wp_head', 'add_doctor_schema_json_ld');
-function add_doctor_schema_json_ld() {
+function add_doctor_schema_json_ld()
+{
     if (!is_singular('doctor')) {
         return;
     }
@@ -342,7 +346,7 @@ function add_doctor_schema_json_ld() {
     if (!empty($image_data)) {
         $physician['image'] = $image_data;
     }
-    
+
 
     // === ProfilePage с возможным VideoObject ===
     $schema = [
@@ -352,7 +356,7 @@ function add_doctor_schema_json_ld() {
         'url' => $permalink,
         'mainEntity' => $physician,
     ];
-    
+
     // Добавляем видео на уровне страницы, если оно есть
     if ($video_data) {
         $schema['video'] = $video_data;
@@ -365,7 +369,8 @@ function add_doctor_schema_json_ld() {
 
 // Schema.org для страницы услуги (single-services) – исправленная версия
 add_action('wp_head', 'add_service_schema_json_ld');
-function add_service_schema_json_ld() {
+function add_service_schema_json_ld()
+{
     if (!is_singular('services')) {
         return;
     }
@@ -453,7 +458,7 @@ function add_service_schema_json_ld() {
         ]);
         $doctors = $doctors_query->have_posts() ? $doctors_query->posts : [];
     } elseif (is_array($doctors)) {
-        $doctors = array_map(function($doc) {
+        $doctors = array_map(function ($doc) {
             return is_numeric($doc) ? get_post($doc) : $doc;
         }, $doctors);
     }
@@ -476,7 +481,7 @@ function add_service_schema_json_ld() {
         $doctor_name = get_the_title($doctor_id);
         $doctor_url = get_permalink($doctor_id);
         $doctor_specialty_raw = get_field('специализации', $doctor_id);
-        
+
         // Преобразуем строку специализации в допустимые URL medicalSpecialty
         $medical_specialties = [];
         if ($doctor_specialty_raw) {
@@ -492,18 +497,18 @@ function add_service_schema_json_ld() {
                 $medical_specialties[] = 'https://schema.org/Dentistry'; // fallback
             }
         }
-        
+
         $physician_data = [
             '@type' => 'Physician',
             '@id' => $doctor_url . '#physician',
             'name' => esc_html($doctor_name),
             'url' => $doctor_url,
         ];
-        
+
         if (!empty($medical_specialties)) {
             $physician_data['medicalSpecialty'] = $medical_specialties;
         }
-        
+
         $doctor_image = '';
         if (has_post_thumbnail($doctor_id)) {
             $doctor_image = get_the_post_thumbnail_url($doctor_id, 'full');
@@ -513,14 +518,14 @@ function add_service_schema_json_ld() {
                 'caption' => esc_html($doctor_name),
             ];
         }
-        
+
         $physician_entities[] = $physician_data;
     }
 
-        // --- 5. ImageObject для работ (портфолио) — берём ACF поле 'фото_до' ---
+    // --- 5. ImageObject для работ (портфолио) — берём ACF поле 'фото_до' ---
     $image_objects = [];
     $works = get_field('наши_работы_список', $service_id);
-    
+
     // Fallback если поле не заполнено: берём последние 6 работ
     if (!$works || empty($works)) {
         $works_query = new WP_Query([
@@ -535,11 +540,11 @@ function add_service_schema_json_ld() {
         }
     } elseif (is_array($works)) {
         // Преобразуем ID работ в объекты
-        $works = array_map(function($item) {
+        $works = array_map(function ($item) {
             return is_numeric($item) ? get_post($item) : $item;
         }, $works);
     }
-    
+
     if ($works && !empty($works)) {
         foreach ($works as $work) {
             // Получаем изображение из ACF поля 'фото_до'
@@ -554,7 +559,7 @@ function add_service_schema_json_ld() {
                     $image_url = $photo_before;
                     $image_alt = get_the_title($work->ID);
                 }
-                
+
                 $image_objects[] = [
                     '@type' => 'ImageObject',
                     'contentUrl' => esc_url($image_url),
@@ -563,7 +568,7 @@ function add_service_schema_json_ld() {
             }
         }
     }
-    
+
     if (!empty($image_objects)) {
         $service['image'] = $image_objects;
     }
@@ -613,7 +618,8 @@ function add_service_schema_json_ld() {
 
 // Schema.org для страниц статей (single.php)
 add_action('wp_head', 'add_article_schema_json_ld');
-function add_article_schema_json_ld() {
+function add_article_schema_json_ld()
+{
     if (!is_singular('post')) {
         return;
     }
