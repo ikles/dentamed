@@ -29,6 +29,40 @@ function dm_schema_is_enabled_post()
     return in_array((int) get_queried_object_id(), array_map('intval', (array) $ids), true);
 }
 
+function dm_schema_is_enabled_doctor()
+{
+    if (! is_singular('doctor')) {
+        return false;
+    }
+    $ids = apply_filters('dm_schema_enabled_doctor_ids', null);
+    if (null === $ids) {
+        return true;
+    }
+    return in_array((int) get_queried_object_id(), array_map('intval', (array) $ids), true);
+}
+
+function dm_schema_doctor_video($doctor_id)
+{
+    if (! function_exists('dentamed_get_video_object')) {
+        return null;
+    }
+    $videos = get_field('видео_визитка', $doctor_id);
+    if (empty($videos) || ! is_array($videos)) {
+        return null;
+    }
+    $first = reset($videos);
+    $video_post = (is_object($first) && isset($first->ID)) ? $first : get_post((int) $first);
+    if (! $video_post) {
+        return null;
+    }
+    $video = dentamed_get_video_object($video_post);
+    if (empty($video)) {
+        return null;
+    }
+    $video['@id'] = trailingslashit(get_permalink($doctor_id)) . '#video';
+    return $video;
+}
+
 /**
  * ID врача, выбранного в поле ACF «выберите_врача» для записи.
  */
@@ -335,6 +369,55 @@ add_filter('wpseo_schema_webpage', function ($data) {
     $doctor_id = dm_schema_doctor_id($post_id);
     if ($doctor_id) {
         $data['reviewedBy'] = array('@id' => dm_schema_doctor_person_id($doctor_id));
+    }
+
+    return $data;
+});
+
+add_filter('wpseo_schema_graph', function ($graph, $context) {
+    if (! dm_schema_is_enabled_doctor()) {
+        return $graph;
+    }
+
+    $doctor_id = get_queried_object_id();
+    $person    = dm_schema_doctor_person($doctor_id);
+    $person_id = $person['@id'];
+
+    $description = get_post_meta($doctor_id, '_yoast_wpseo_metadesc', true);
+    if ($description) {
+        $person['description'] = html_entity_decode(wp_strip_all_tags($description), ENT_QUOTES, 'UTF-8');
+    }
+
+    $graph = array_values(array_filter($graph, function ($node) use ($person_id) {
+        return ! (isset($node['@id']) && $node['@id'] === $person_id);
+    }));
+    $graph[] = $person;
+
+    $video = dm_schema_doctor_video($doctor_id);
+    if ($video) {
+        $graph[] = $video;
+    }
+
+    return $graph;
+}, 10, 2);
+
+add_filter('wpseo_schema_webpage', function ($data) {
+    if (! dm_schema_is_enabled_doctor()) {
+        return $data;
+    }
+
+    $doctor_id = get_queried_object_id();
+    $permalink = get_permalink($doctor_id);
+    $types     = isset($data['@type']) ? (array) $data['@type'] : array('WebPage');
+    if (! in_array('ProfilePage', $types, true)) {
+        $types[] = 'ProfilePage';
+    }
+
+    $data['@type']      = array_values(array_unique($types));
+    $data['mainEntity'] = array('@id' => $permalink . '#person');
+
+    if (dm_schema_doctor_video($doctor_id)) {
+        $data['video'] = array('@id' => $permalink . '#video');
     }
 
     return $data;

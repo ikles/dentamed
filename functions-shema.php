@@ -253,6 +253,10 @@ function add_doctor_schema_json_ld()
         return;
     }
 
+    if (function_exists('dm_schema_is_enabled_doctor') && dm_schema_is_enabled_doctor()) {
+        return;
+    }
+
     global $post;
     $doctor_id = $post->ID;
 
