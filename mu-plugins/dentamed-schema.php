@@ -196,6 +196,63 @@ function dm_schema_organization()
     return $org;
 }
 
+function dm_schema_use_legacy_organization_block()
+{
+    return (bool) apply_filters('dm_schema_use_legacy_organization_block', false);
+}
+
+function dm_schema_enrich_organization($graph)
+{
+    if (! is_array($graph)) {
+        return $graph;
+    }
+
+    $org_id    = home_url('/#organization');
+    $defaults  = dm_schema_organization();
+    $org_index = null;
+
+    foreach ($graph as $index => $node) {
+        if (isset($node['@id']) && $node['@id'] === $org_id) {
+            $org_index = $index;
+            break;
+        }
+    }
+
+    if (null === $org_index) {
+        $graph[] = $defaults;
+        return $graph;
+    }
+
+    $org  = $graph[$org_index];
+    $type = isset($org['@type']) ? (array) $org['@type'] : array('Organization');
+    if (! in_array('Dentist', $type, true)) {
+        $type[] = 'Dentist';
+    }
+    $org['@type'] = array_values(array_unique($type));
+
+    foreach ($defaults as $key => $value) {
+        if (empty($org[$key])) {
+            $org[$key] = $value;
+        }
+    }
+
+    if (! empty($defaults['sameAs'])) {
+        $existing_same_as = isset($org['sameAs']) ? (array) $org['sameAs'] : array();
+        $org['sameAs']    = array_values(array_unique(array_merge($existing_same_as, $defaults['sameAs'])));
+    }
+
+    if (isset($org['medicalSpecialty']) && 'Dentistry' === $org['medicalSpecialty']) {
+        $org['medicalSpecialty'] = 'https://schema.org/Dentistry';
+    }
+
+    $graph[$org_index] = $org;
+    return $graph;
+}
+
+add_filter('wpseo_schema_graph', function ($graph, $context) {
+    return dm_schema_enrich_organization($graph);
+}, 5, 2);
+
 function dm_schema_faq($post_id)
 {
     if (! function_exists('get_field')) {
@@ -243,7 +300,6 @@ add_filter('wpseo_schema_graph', function ($graph, $context) {
     }
 
     $post_id = get_queried_object_id();
-    $org_id  = home_url('/#organization');
 
     // Убираем технический Person admin_site.
     $graph = array_values(array_filter($graph, function ($node) {
@@ -251,38 +307,6 @@ add_filter('wpseo_schema_graph', function ($graph, $context) {
         $id   = isset($node['@id']) ? $node['@id'] : '';
         return ! (in_array('Person', $type, true) && false !== strpos($id, '/#/schema/person/'));
     }));
-
-    $org_defaults = dm_schema_organization();
-    $org_index    = null;
-    foreach ($graph as $index => $node) {
-        if (isset($node['@id']) && $node['@id'] === $org_id) {
-            $org_index = $index;
-            break;
-        }
-    }
-
-    if (null === $org_index) {
-        $graph[] = $org_defaults;
-    } else {
-        $org  = $graph[$org_index];
-        $type = isset($org['@type']) ? (array) $org['@type'] : array();
-        if (! in_array('Dentist', $type, true)) {
-            $type[] = 'Dentist';
-        }
-        $org['@type'] = array_values(array_unique($type));
-
-        foreach ($org_defaults as $key => $value) {
-            if (empty($org[$key])) {
-                $org[$key] = $value;
-            }
-        }
-        if (! empty($org_defaults['sameAs'])) {
-            $existing_same_as = isset($org['sameAs']) ? (array) $org['sameAs'] : array();
-            $org['sameAs']    = array_values(array_unique(array_merge($existing_same_as, $org_defaults['sameAs'])));
-        }
-
-        $graph[$org_index] = $org;
-    }
 
     $doctor_id = dm_schema_doctor_id($post_id);
     if ($doctor_id) {

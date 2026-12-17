@@ -2,6 +2,10 @@
 
 add_action('wp_head', function () {
 
+    if (function_exists('dm_schema_use_legacy_organization_block') && !dm_schema_use_legacy_organization_block()) {
+        return;
+    }
+
     $phone = get_field('телефон', 'option');
     $email = get_field('email', 'option');
     $raw_address = get_field('адрес', 'option');
