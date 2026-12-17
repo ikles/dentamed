@@ -618,6 +618,10 @@ function add_article_schema_json_ld() {
         return;
     }
 
+    if (function_exists('dm_schema_is_pilot_post') && dm_schema_is_pilot_post()) {
+        return;
+    }
+
     global $post;
     $post_id = $post->ID;
     $permalink = get_permalink($post_id);
