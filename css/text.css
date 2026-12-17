@@ -1,0 +1,212 @@
+/* Scss Document */
+.text h2 {
+  margin-top: 25px;
+}
+
+.text h2:first-child {
+  margin-top: 0;
+}
+
+.text img {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+.text ul {
+  list-style-type: square;
+  list-style-position: inside;
+}
+
+.text ul ul {
+  margin-left: 15px;
+}
+
+.text ol {
+  margin-left: 0px;
+  counter-reset: num;
+}
+
+.text ol li {
+  display: block;
+  padding-left: 41px;
+  position: relative;
+}
+
+.text ol li:before {
+  content: counter(num);
+  counter-increment: num;
+  width: 26px;
+  height: 26px;
+  background-color: #76A0C6;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  line-height: 1;
+  position: absolute;
+  top: 2px;
+  left: 0;
+  -webkit-border-radius: 100%;
+          border-radius: 100%;
+  display: -webkit-flex;
+  display: -moz-flex;
+  display: -ms-flex;
+  display: -o-flex;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+
+.text ol li:nth-child(1n+2) {
+  margin-top: 16px;
+}
+
+.text ul ul li {
+  background-image: none;
+  padding-left: 0px;
+  list-style-type: square;
+}
+
+.text li + li {
+  margin-top: 5px;
+}
+
+.text p:last-child {
+  margin-bottom: 0;
+}
+
+.article-text img {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+.article-text ul {
+  list-style-position: inside;
+}
+
+.article-text ol {
+  margin-left: 0px;
+  counter-reset: num;
+}
+
+.article-text ol li {
+  display: block;
+  padding-left: 45px;
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.article-text ol li:last-child {
+  margin-bottom: 0;
+}
+
+.article-text ol li:before {
+  content: counter(num);
+  counter-increment: num;
+  width: 26px;
+  height: 26px;
+  background-color: #ABCFEE;
+  font-size: 14px;
+  font-weight: 500;
+  -webkit-border-radius: 5px;
+          border-radius: 5px;
+  color: #23272B;
+  font-weight: bold;
+  line-height: 1;
+  position: absolute;
+  top: 2px;
+  left: 0;
+  display: -webkit-flex;
+  display: -moz-flex;
+  display: -ms-flex;
+  display: -o-flex;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+
+.article-text ol li:nth-child(1n+2) {
+  margin-top: 16px;
+}
+
+.article-text table {
+  background-color: #fff;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.article-text table tr:nth-child(2n+2) {
+  background-color: rgba(238, 238, 238, 0.42);
+}
+
+.article-text table tr:hover {
+  background-color: rgba(238, 238, 238, 0.8);
+}
+
+.article-text table th {
+  background-color: #30A2D9;
+  padding: 15px 10px;
+  color: #fff;
+  border: 1px solid #fff;
+}
+
+.article-text table th p {
+  margin-bottom: 0;
+}
+
+.article-text table td {
+  padding: 10px;
+  border: 1px solid #fff;
+}
+
+.article-text table td p {
+  margin-bottom: 0;
+}
+
+.article-text blockquote {
+  background-color: #F2F6FA;
+  padding: 50px;
+  -webkit-border-radius: 25px;
+          border-radius: 25px;
+  font-style: italic;
+  position: relative;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.article-text blockquote:before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 45px;
+  background-image: url(../images/blockquote.svg);
+  background-repeat: no-repeat;
+  width: 32px;
+  height: 25px;
+}
+
+.article-text blockquote p {
+  margin-bottom: 0px;
+}
+
+.vagno {
+  padding: 40px 80px;
+  background: -webkit-linear-gradient(187deg, #6C97C8 0%, #2382BC 100%);
+  background: linear-gradient(263deg, #6C97C8 0%, #2382BC 100%);
+  margin: 40px 0;
+}

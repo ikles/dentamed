@@ -1,0 +1,58 @@
+@charset "UTF-8";
+/* Scss Document */
+/* Стили только для страницы результатов поиска (search.php).
+   Файл подключается отдельно через wp_enqueue_style() в inc/search-functions.php,
+   в style.scss импортировать не нужно — иначе стили попадут на все страницы. */
+.search-result-type {
+  padding: 5px 10px;
+  display: block;
+}
+
+.search-result-item {
+  -webkit-transition: all 0.2s ease-in-out;
+  transition: all 0.2s ease-in-out;
+}
+.search-result-item:hover {
+  background-color: #EAF1F8;
+}
+.search-result-item.is-service {
+  border: 1px solid #76A0C6;
+}
+.search-result-item .more a {
+  padding: 0 28px;
+}
+.search-result-type {
+  padding: 7px 15px;
+}
+.search-result-text p {
+  margin: 0;
+}
+
+.search-mark {
+  background-color: #ABCFEE;
+  color: #23272B;
+  border-radius: 4px;
+  padding: 0 3px;
+  font-weight: 700;
+}
+
+.search-empty-form {
+  max-width: 402px;
+}
+
+@media screen and (max-width: 767px) {
+  .search-result-item {
+    padding: 20px;
+    border-radius: 20px;
+  }
+  .search-result-item .title {
+    font-size: 20px;
+  }
+  .search-result-item .more a {
+    width: 100%;
+  }
+  .search-empty {
+    padding: 25px 20px;
+    border-radius: 20px;
+  }
+}

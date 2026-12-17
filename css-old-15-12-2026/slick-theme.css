@@ -1,0 +1,83 @@
+.slick-prev,
+.slick-next {
+  position: absolute;
+  display: block;
+  line-height: 0px;
+  font-size: 0px;
+  cursor: pointer;
+  background: transparent;
+  top: 50%;
+  -webkit-transform: translate(0, -50%);
+          transform: translate(0, -50%);
+  padding: 0;
+  border: none;
+  outline: none;
+  z-index: 4;
+}
+
+.slick-prev {
+  left: 10px;
+}
+
+.slick-next {
+  right: 10px;
+}
+
+/* Dots */
+.slick-dots {
+  list-style: none;
+  display: -moz-flex;
+  display: -ms-flex;
+  display: -o-flex;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  text-align: center;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 5px;
+  margin-top: 30px;
+}
+.slick-dots li {
+  position: relative;
+  display: inline-block;
+  height: 5px;
+  width: 45px;
+  margin: 0px;
+  padding: 0;
+  cursor: pointer;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+.slick-dots li:first-child button {
+  border-radius: 5px 0 0 5px;
+}
+.slick-dots li:last-child button {
+  border-radius: 0 5px 5px 0;
+}
+.slick-dots li button {
+  display: block;
+  border: 0;
+  background: #F2F6FA;
+  display: block;
+  height: 100%;
+  width: 100%;
+  outline: none;
+  line-height: 0px;
+  font-size: 0px;
+  color: transparent;
+  cursor: pointer;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+.slick-dots li.slick-active button {
+  background-color: #386A96;
+}
+.slick-dots li:hover button {
+  background-color: #386A96;
+}

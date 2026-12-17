@@ -1,0 +1,581 @@
+:root {
+  --px: 20px;
+  --font12: 12px;
+  --font13: 13px;
+  --font14: 14px;
+  --font15: 15px;
+  --font16: 16px;
+  --font17: 17px;
+  --font18: 18px;
+  --font20: 20px;
+  --font24: 24px;
+  --font32: 32px;
+  --font36: 36px;
+  --font40: 40px;
+  --font52: 52px;
+}
+
+.f1 {
+  font-family: "Inter", sans-serif;
+}
+
+.f2 {
+  font-family: "Oswald";
+}
+
+.fz12 {
+  font-size: var(--font12);
+}
+
+.fz13 {
+  font-size: var(--font13);
+}
+
+.fz14 {
+  font-size: var(--font14);
+}
+
+.fz15 {
+  font-size: var(--font15);
+}
+
+.fz16 {
+  font-size: var(--font16);
+}
+
+.fz17 {
+  font-size: var(--font17);
+}
+
+.fz18 {
+  font-size: var(--font18);
+}
+
+.fz20 {
+  font-size: var(--font20);
+}
+
+.fz24 {
+  font-size: var(--font24);
+}
+
+.fz32 {
+  font-size: var(--font32);
+}
+
+.fz36 {
+  font-size: var(--font36);
+}
+
+.fz40 {
+  font-size: var(--font40);
+}
+
+.fz52 {
+  font-size: var(--font52);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.fw300 {
+  font-weight: 300;
+}
+
+.fw500 {
+  font-weight: 500;
+}
+
+.fw600 {
+  font-weight: 600;
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.fw800 {
+  font-weight: 800;
+}
+
+.fw900 {
+  font-weight: 900;
+}
+
+.lh {
+  line-height: 1;
+}
+
+.lh110 {
+  line-height: 110%;
+}
+
+.lh120 {
+  line-height: 120%;
+}
+
+.lh130 {
+  line-height: 130%;
+}
+
+.lh140 {
+  line-height: 140%;
+}
+
+.lh150 {
+  line-height: 150%;
+}
+
+.lh160 {
+  line-height: 160%;
+}
+
+.lh170 {
+  line-height: 170%;
+}
+
+.lh180 {
+  line-height: 180%;
+}
+
+.lh190 {
+  line-height: 190%;
+}
+
+.lh200 {
+  line-height: 200%;
+}
+
+.db {
+  display: block;
+}
+
+.dib {
+  display: inline-block;
+}
+
+.flex {
+  display: -moz-flex;
+  display: -ms-flex;
+  display: -o-flex;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+.dif {
+  display: -moz-inline-flex;
+  display: -ms-inline-flex;
+  display: -o-inline-flex;
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+}
+
+.fxs {
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
+}
+
+.fxg {
+  -webkit-box-flex: 1;
+      -ms-flex-positive: 1;
+          flex-grow: 1;
+}
+
+.fxww {
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+}
+
+.aic {
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+
+.ais {
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+}
+
+.aie {
+  -webkit-box-align: end;
+      -ms-flex-align: end;
+          align-items: flex-end;
+}
+
+.jcsb {
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+}
+
+.jcfs {
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
+}
+
+.jcfe {
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+}
+
+.jcc {
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+
+.vert {
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+
+.grid {
+  display: -ms-grid;
+  display: grid;
+}
+.grid-col-2 {
+  -ms-grid-columns: (1fr)[2];
+  grid-template-columns: repeat(2, 1fr);
+}
+.grid-col-3 {
+  -ms-grid-columns: (1fr)[3];
+  grid-template-columns: repeat(3, 1fr);
+}
+.grid-col-4 {
+  -ms-grid-columns: (1fr)[4];
+  grid-template-columns: repeat(4, 1fr);
+}
+.grid-col-5 {
+  -ms-grid-columns: (1fr)[5];
+  grid-template-columns: repeat(5, 1fr);
+}
+.grid-col-6 {
+  -ms-grid-columns: (1fr)[6];
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.cover {
+  background-repeat: no-repeat;
+  background-position: center 0;
+  background-size: cover;
+}
+
+.last > *:last-child {
+  margin-bottom: 0;
+}
+
+.center {
+  text-align: center;
+}
+
+.mc {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.no-under {
+  text-decoration: none;
+}
+
+.ttu {
+  text-transform: uppercase;
+}
+
+.absolute {
+  position: absolute;
+}
+
+.start {
+  top: 0;
+  left: 0;
+}
+
+.fixed {
+  position: fixed;
+}
+
+.posr {
+  position: relative;
+}
+
+.block {
+  display: block;
+}
+
+.tr {
+  -webkit-transition: all 0.2s ease-in-out;
+  transition: all 0.2s ease-in-out;
+}
+
+.gap-4 {
+  gap: 4px;
+}
+
+.gap-5 {
+  gap: 5px;
+}
+
+.gap-8 {
+  gap: 8px;
+}
+
+.gap-10 {
+  gap: 10px;
+}
+
+.gap-15 {
+  gap: 15px;
+}
+
+.gap-20 {
+  gap: 20px;
+}
+
+.gap-25 {
+  gap: 25px;
+}
+
+.gap-30 {
+  gap: 30px;
+}
+
+.gap-40 {
+  gap: 40px;
+}
+
+.gap-50 {
+  gap: 50px;
+}
+
+.gap-100 {
+  gap: clamp(30px, 5.2083vw, 100px);
+}
+
+.z-2 {
+  z-index: 2;
+}
+
+.z-3 {
+  z-index: 3;
+}
+
+.z-4 {
+  z-index: 4;
+}
+
+.z-5 {
+  z-index: 5;
+}
+
+.z-10 {
+  z-index: 10;
+}
+
+.z-20 {
+  z-index: 20;
+}
+
+.z-30 {
+  z-index: 30;
+}
+
+.z-40 {
+  z-index: 40;
+}
+
+.z-50 {
+  z-index: 50;
+}
+
+.z-60 {
+  z-index: 60;
+}
+
+.z-70 {
+  z-index: 70;
+}
+
+.z-80 {
+  z-index: 80;
+}
+
+.z-90 {
+  z-index: 90;
+}
+
+.z-100 {
+  z-index: 100;
+}
+
+.op-0 {
+  opacity: 0;
+}
+
+.op-10 {
+  opacity: 0.1;
+}
+
+.op-20 {
+  opacity: 0.2;
+}
+
+.op-30 {
+  opacity: 0.3;
+}
+
+.op-40 {
+  opacity: 0.4;
+}
+
+.op-50 {
+  opacity: 0.5;
+}
+
+.op-60 {
+  opacity: 0.6;
+}
+
+.op-70 {
+  opacity: 0.7;
+}
+
+.op-80 {
+  opacity: 0.8;
+}
+
+.op-90 {
+  opacity: 0.9;
+}
+
+.round-5 {
+  border-radius: 5px;
+}
+
+.round-6 {
+  border-radius: 6px;
+}
+
+.round-7 {
+  border-radius: 7px;
+}
+
+.round-8 {
+  border-radius: 8px;
+}
+
+.round-9 {
+  border-radius: 9px;
+}
+
+.round-10 {
+  border-radius: 10px;
+}
+
+.round-11 {
+  border-radius: 11px;
+}
+
+.round-12 {
+  border-radius: 12px;
+}
+
+.round-13 {
+  border-radius: 13px;
+}
+
+.round-14 {
+  border-radius: 14px;
+}
+
+.round-15 {
+  border-radius: 15px;
+}
+
+.round-20 {
+  border-radius: 20px;
+}
+
+.round-25 {
+  border-radius: 25px;
+}
+
+.round-30 {
+  border-radius: 30px;
+}
+
+.round-35 {
+  border-radius: 35px;
+}
+
+.round-40 {
+  border-radius: 40px;
+}
+
+.round-45 {
+  border-radius: 45px;
+}
+
+.round-60 {
+  border-radius: 60px;
+}
+
+.round-full {
+  border-radius: 100%;
+}
+
+.h-full {
+  height: 100%;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.oh {
+  overflow: hidden;
+}
+
+.tar {
+  text-align: right;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.under {
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  -webkit-text-decoration-skip-ink: none;
+          text-decoration-skip-ink: none;
+  text-decoration-thickness: auto;
+  text-underline-offset: auto;
+  text-underline-position: from-font;
+}
+
+input[type=text],
+input[type=tel],
+input[type=email] {
+  font-family: "Inter", sans-serif;
+  outline: none;
+}
+
+input[type=submit],
+button {
+  outline: none;
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+}
+
+svg {
+  display: block;
+}

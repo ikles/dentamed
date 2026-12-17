@@ -1,0 +1,48 @@
+.splitpic .splitpic-images {
+    position: relative;
+    overflow: hidden;
+}
+.splitpic-image {
+    overflow: hidden;
+    margin-top: 0px;
+}
+.splitpic-left-image {
+    position: absolute;
+    top: 0;
+    width: 100%;
+}
+.splitpic-images img {
+    width: 100%;
+}
+.splitpic-right-image {}
+.splitpic-info {
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, 0);
+    background-image: url(../images/splitpic-arrow.svg);
+    background-repeat: no-repeat;
+    background-position: center center;
+    -webkit-background-size: auto 100%;
+    background-size: auto 100%;
+    width: 150px;
+}
+.splitpic-bar {
+    position: absolute;
+    background-color: #fff;
+}
+.splitpic-horizontal {
+    cursor: ew-resize;
+}
+.splitpic-horizontal .splitpic-bar {
+    top: 0;
+    width: 2px;
+    height: 100%;
+}
+.splitpic-vertical {
+    cursor: ns-resize;
+}
+.splitpic-vertical .splitpic-bar {
+    left: 0;
+    width: 100%;
+    height: 2px;
+}
