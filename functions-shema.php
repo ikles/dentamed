@@ -379,6 +379,10 @@ function add_service_schema_json_ld()
         return;
     }
 
+    if (function_exists('dm_schema_is_enabled_service') && dm_schema_is_enabled_service()) {
+        return;
+    }
+
     global $post;
     $service_id = $post->ID;
     $permalink = get_permalink($service_id);

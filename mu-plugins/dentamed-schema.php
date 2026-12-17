@@ -422,3 +422,235 @@ add_filter('wpseo_schema_webpage', function ($data) {
 
     return $data;
 });
+
+function dm_schema_is_enabled_service()
+{
+    if (! is_singular('services')) {
+        return false;
+    }
+    $ids = apply_filters('dm_schema_enabled_service_ids', null);
+    if (null === $ids) {
+        return true;
+    }
+    return in_array((int) get_queried_object_id(), array_map('intval', (array) $ids), true);
+}
+
+function dm_schema_service_doctor_ids($service_id)
+{
+    $doctors = function_exists('get_field') ? get_field('врачи_список', $service_id) : array();
+    $ids     = array();
+    if ($doctors && is_array($doctors)) {
+        foreach ($doctors as $doctor) {
+            if (is_object($doctor) && isset($doctor->ID)) {
+                $ids[(int) $doctor->ID] = (int) $doctor->ID;
+            } elseif (is_numeric($doctor)) {
+                $ids[(int) $doctor] = (int) $doctor;
+            }
+        }
+    }
+    if (empty($ids)) {
+        $fallback = get_posts(array(
+            'post_type'      => 'doctor',
+            'posts_per_page' => 6,
+            'orderby'        => 'menu_order',
+            'order'          => 'ASC',
+            'post_status'    => 'publish',
+            'fields'         => 'ids',
+        ));
+        foreach ($fallback as $doctor_id) {
+            $ids[(int) $doctor_id] = (int) $doctor_id;
+        }
+    }
+    $checked_id = dm_schema_doctor_id($service_id);
+    if ($checked_id) {
+        $ids[$checked_id] = $checked_id;
+    }
+    return array_values($ids);
+}
+
+function dm_schema_parse_price_text($text)
+{
+    if (! is_string($text) || '' === trim($text)) {
+        return null;
+    }
+    $text = html_entity_decode(wp_strip_all_tags($text), ENT_QUOTES, 'UTF-8');
+    if (! preg_match('/\d[\d\s\x{00A0}.,]*/u', $text, $matches)) {
+        return null;
+    }
+    $number = preg_replace('/[\s\x{00A0}]+/u', '', $matches[0]);
+    $number = str_replace(',', '.', $number);
+    if (! is_numeric($number)) {
+        return null;
+    }
+    $amount = (float) $number;
+    if (floor($amount) == $amount) {
+        $amount = (int) $amount;
+    }
+    return array(
+        'amount' => $amount,
+        'from'   => false !== mb_stripos($text, 'от'),
+    );
+}
+
+function dm_schema_price_offer($name, $parsed, $url)
+{
+    $offer = array('priceCurrency' => 'RUB');
+    if ('' !== $name) {
+        $offer['name'] = $name;
+    }
+    if ($parsed['from']) {
+        $offer = array_merge(array(
+            '@type'      => 'AggregateOffer',
+            'lowPrice'   => $parsed['amount'],
+            'offerCount' => 1,
+        ), $offer);
+    } else {
+        $offer = array_merge(array(
+            '@type' => 'Offer',
+            'price' => $parsed['amount'],
+        ), $offer);
+    }
+    $offer['availability'] = 'https://schema.org/InStock';
+    $offer['url']          = $url;
+    return $offer;
+}
+
+function dm_schema_offers_from_html($html, $url)
+{
+    if (empty($html) || ! class_exists('DOMDocument')) {
+        return array();
+    }
+    libxml_use_internal_errors(true);
+    $dom = new DOMDocument('1.0', 'UTF-8');
+    $dom->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+    $xpath  = new DOMXPath($dom);
+    $offers = array();
+    $rows   = $xpath->query('//table[contains(concat(" ", normalize-space(@class), " "), " price-table ")]//tr');
+    foreach ($rows as $row) {
+        $name_node  = $xpath->query('./td[contains(concat(" ", normalize-space(@class), " "), " price-name ")]', $row)->item(0);
+        $price_node = $xpath->query('./td[contains(concat(" ", normalize-space(@class), " "), " price-price ")]', $row)->item(0);
+        if (! $name_node || ! $price_node) {
+            continue;
+        }
+        $name   = html_entity_decode(trim(wp_strip_all_tags($name_node->textContent)), ENT_QUOTES, 'UTF-8');
+        $parsed = dm_schema_parse_price_text($price_node->textContent);
+        if ($parsed) {
+            $offers[] = dm_schema_price_offer($name, $parsed, $url);
+        }
+    }
+    libxml_clear_errors();
+    return $offers;
+}
+
+function dm_schema_service_offers($service_id)
+{
+    $prices = function_exists('get_prices_for_current_page') ? get_prices_for_current_page() : get_field('цены_список', $service_id);
+    if (! is_array($prices) || empty($prices)) {
+        return array();
+    }
+    $url    = get_permalink($service_id);
+    $offers = array();
+    foreach ($prices as $item) {
+        if (! is_array($item)) {
+            continue;
+        }
+        if (isset($item['услуга']) || isset($item['цена'])) {
+            $name   = isset($item['услуга']) ? html_entity_decode(trim(wp_strip_all_tags($item['услуга'])), ENT_QUOTES, 'UTF-8') : '';
+            $parsed = dm_schema_parse_price_text(isset($item['цена']) ? $item['цена'] : '');
+            if ($parsed) {
+                $offers[] = dm_schema_price_offer($name, $parsed, $url);
+            }
+            continue;
+        }
+        if (! empty($item['content'])) {
+            $html = apply_filters('the_content', $item['content']);
+            $offers = array_merge($offers, dm_schema_offers_from_html($html, $url));
+        }
+    }
+    return $offers;
+}
+
+function dm_schema_service_description($service_id)
+{
+    $description = get_post_meta($service_id, '_yoast_wpseo_metadesc', true);
+    if (! $description) {
+        $description = get_the_excerpt($service_id);
+    }
+    return html_entity_decode(wp_strip_all_tags($description), ENT_QUOTES, 'UTF-8');
+}
+
+add_filter('wpseo_schema_graph', function ($graph, $context) {
+    if (! dm_schema_is_enabled_service()) {
+        return $graph;
+    }
+
+    $service_id = get_queried_object_id();
+    $permalink  = get_permalink($service_id);
+    $existing   = array();
+    foreach ($graph as $node) {
+        if (! empty($node['@id'])) {
+            $existing[$node['@id']] = true;
+        }
+    }
+
+    $doctor_ids = dm_schema_service_doctor_ids($service_id);
+    foreach ($doctor_ids as $doctor_id) {
+        $person = dm_schema_doctor_person($doctor_id);
+        if (! isset($existing[$person['@id']])) {
+            $graph[] = $person;
+            $existing[$person['@id']] = true;
+        }
+    }
+
+    $faq = dm_schema_faq($service_id);
+    if ($faq) {
+        $graph[] = $faq;
+    }
+
+    $service = array(
+        '@type'            => 'Service',
+        '@id'              => $permalink . '#service',
+        'name'             => get_the_title($service_id),
+        'description'      => dm_schema_service_description($service_id),
+        'url'              => $permalink,
+        'serviceType'      => get_the_title($service_id),
+        'provider'         => array('@id' => home_url('/#organization')),
+        'mainEntityOfPage' => array('@id' => $permalink),
+        'areaServed'       => array('@type' => 'City', 'name' => 'Сочи'),
+    );
+
+    if (! empty($doctor_ids)) {
+        $performers = array();
+        foreach ($doctor_ids as $doctor_id) {
+            $performers[] = array('@id' => dm_schema_doctor_person_id($doctor_id));
+        }
+        $service['performer'] = $performers;
+    }
+
+    $offers = dm_schema_service_offers($service_id);
+    if (! empty($offers)) {
+        $service['offers'] = count($offers) === 1 ? $offers[0] : $offers;
+    }
+
+    $graph[] = $service;
+    return $graph;
+}, 10, 2);
+
+add_filter('wpseo_schema_webpage', function ($data) {
+    if (! dm_schema_is_enabled_service()) {
+        return $data;
+    }
+
+    $service_id = get_queried_object_id();
+
+    $data['@type']        = array('WebPage', 'MedicalWebPage');
+    $data['specialty']    = 'https://schema.org/Dentistry';
+    $data['lastReviewed'] = get_the_modified_date('c', $service_id);
+
+    $checked_id = dm_schema_doctor_id($service_id);
+    if ($checked_id) {
+        $data['reviewedBy'] = array('@id' => dm_schema_doctor_person_id($checked_id));
+    }
+
+    return $data;
+});
