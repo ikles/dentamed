@@ -1,8 +1,8 @@
 <?php
 
 /**
- * Plugin Name: Dentamed Schema (pilot)
- * Description: Переносит разметку статьи в граф Yoast для пилотных страниц.
+ * Plugin Name: Dentamed Schema
+ * Description: Переносит разметку статьи в граф Yoast.
  */
 
 if (! defined('ABSPATH')) {
@@ -10,19 +10,23 @@ if (! defined('ABSPATH')) {
 }
 
 /**
- * Список ID статей, для которых включён новый граф. Остальные страницы не затрагиваются.
+ * ID статей, для которых включён новый граф. null — все статьи.
  */
-function dm_schema_pilot_post_ids()
+function dm_schema_enabled_post_ids()
 {
-    return array_map('intval', (array) apply_filters('dm_schema_pilot_post_ids', array(2751)));
+    return apply_filters('dm_schema_enabled_post_ids', null);
 }
 
-function dm_schema_is_pilot_post()
+function dm_schema_is_enabled_post()
 {
     if (! is_singular('post')) {
         return false;
     }
-    return in_array((int) get_queried_object_id(), dm_schema_pilot_post_ids(), true);
+    $ids = dm_schema_enabled_post_ids();
+    if (null === $ids) {
+        return true;
+    }
+    return in_array((int) get_queried_object_id(), array_map('intval', (array) $ids), true);
 }
 
 /**
@@ -200,7 +204,7 @@ function dm_schema_faq($post_id)
 }
 
 add_filter('wpseo_schema_graph', function ($graph, $context) {
-    if (! dm_schema_is_pilot_post()) {
+    if (! dm_schema_is_enabled_post()) {
         return $graph;
     }
 
@@ -260,7 +264,7 @@ add_filter('wpseo_schema_graph', function ($graph, $context) {
 }, 10, 2);
 
 add_filter('wpseo_schema_article', function ($data) {
-    if (! dm_schema_is_pilot_post()) {
+    if (! dm_schema_is_enabled_post()) {
         return $data;
     }
 
@@ -299,14 +303,14 @@ function dm_schema_article_author_name($post_id)
 }
 
 add_filter('wpseo_meta_author', function ($author_name, $presentation) {
-    if (! dm_schema_is_pilot_post()) {
+    if (! dm_schema_is_enabled_post()) {
         return $author_name;
     }
     return dm_schema_article_author_name(get_queried_object_id());
 }, 10, 2);
 
 add_filter('wpseo_enhanced_slack_data', function ($data, $presentation) {
-    if (! dm_schema_is_pilot_post() || ! is_array($data)) {
+    if (! dm_schema_is_enabled_post() || ! is_array($data)) {
         return $data;
     }
     $name  = dm_schema_article_author_name(get_queried_object_id());
@@ -318,7 +322,7 @@ add_filter('wpseo_enhanced_slack_data', function ($data, $presentation) {
 }, 10, 2);
 
 add_filter('wpseo_schema_webpage', function ($data) {
-    if (! dm_schema_is_pilot_post()) {
+    if (! dm_schema_is_enabled_post()) {
         return $data;
     }
 
