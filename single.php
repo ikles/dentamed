@@ -1,6 +1,19 @@
 <?php
 get_header();
 $post_id = get_the_ID();
+
+$reviewer_ids = get_field('выберите_врача', $post_id);
+$reviewer_id = 0;
+if (!empty($reviewer_ids)) {
+    $first_reviewer = is_array($reviewer_ids) ? reset($reviewer_ids) : $reviewer_ids;
+    if (is_object($first_reviewer) && isset($first_reviewer->ID)) {
+        $reviewer_id = (int) $first_reviewer->ID;
+    } elseif (is_numeric($first_reviewer)) {
+        $reviewer_id = (int) $first_reviewer;
+    }
+}
+$reviewer_name = $reviewer_id ? get_the_title($reviewer_id) : 'Дент-А-Мед';
+$reviewer_url = $reviewer_id ? get_permalink($reviewer_id) : '';
 ?>
 <div class="first-screen-post cover posr mb-45" style="background-image: url(<?php
                                                                                 $thumb_id = get_post_thumbnail_id();
@@ -10,6 +23,11 @@ $post_id = get_the_ID();
     <div class="first-screen-post-bg absolute w-full h-full start"></div>
     <div class="wrap posr z-2">
         <h1 class="fz52 bold"><?php the_title(); ?></h1>
+        <div class="post-meta flex aic fxww gap-15 fz16 fw500 mt-20">
+            <span>Автор: <?php if ($reviewer_url) : ?><a href="<?php echo esc_url($reviewer_url); ?>" class="blue"><?php echo esc_html($reviewer_name); ?></a><?php else : ?><?php echo esc_html($reviewer_name); ?><?php endif; ?></span>
+            <span>Опубликовано: <?php echo esc_html(get_the_date('j F Y', $post_id)); ?></span>
+            <span>Обновлено: <?php echo esc_html(get_the_modified_date('j F Y', $post_id)); ?></span>
+        </div>
         <?php if (get_field('текст_для_первого_экрана')) { ?>
             <div class="text fz20 fw500 mt-40">
                 <?php the_field('текст_для_первого_экрана'); ?>
