@@ -339,7 +339,7 @@
                                 <?php if (get_field('заголовок_цен')): ?>
                                     <?php the_field('заголовок_цен'); ?>
                                 <?php else: ?>
-                                    Цены на <?php the_title(); ?> в Дент-а-Мед
+                                    Цены на <?php the_title(); ?> в Дент-А-Мед
                                 <?php endif; ?>
                             </h2>
 

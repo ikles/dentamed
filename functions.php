@@ -655,12 +655,12 @@ function generate_doctors_xml_feed()
     $xml->addAttribute('date', date('Y-m-d H:i:s'));
 
     $shop = $xml->addChild('shop');
-    $shop->addChild('name', 'Дент-а-Мед');
-    $shop->addChild('company', 'Дент-а-Мед — современное лечение зубов в Сочи');
+    $shop->addChild('name', 'Дент-А-Мед');
+    $shop->addChild('company', 'Дент-А-Мед — современное лечение зубов в Сочи');
     $shop->addChild('url', 'https://dentamed-sochi.ru/');
     $shop->addChild('email', 'tomatologia-sochi@mail.ru');
     $shop->addChild('picture', 'https://dentamed-sochi.ru/wp-content/themes/dentamed/images/logo-for-ya.svg');
-    $shop->addChild('description', 'Каталог врачей стоматологической клиники Дент-а-Мед в Сочи');
+    $shop->addChild('description', 'Каталог врачей стоматологической клиники Дент-А-Мед в Сочи');
     $shop->addChild('phone', '+7 (988) 410-07-07');
 
     $currencies = $shop->addChild('currencies');
@@ -749,7 +749,7 @@ function generate_doctors_xml_feed()
             // Общая информация о клинике
             $offer->addChild('param', 'Сочи')->addAttribute('name', 'Город');
             $offer->addChild('param', 'ул. Советская д 65, 2 этаж')->addAttribute('name', 'Адрес клиники');
-            $offer->addChild('param', 'Дент-а-Мед')->addAttribute('name', 'Название клиники');
+            $offer->addChild('param', 'Дент-А-Мед')->addAttribute('name', 'Название клиники');
 
             // Опыт работы врача
             $experience = get_field('fid_year', $post_id);
